@@ -18,7 +18,6 @@ logger = logging.getLogger(__name__)
 
 PARSERS = {"numeric": to_numeric_clean, "date": parse_month}
 
-
 def file_sha256(path):
     """sha256 of a file, read in chunks so big files are ok"""
     digest = hashlib.sha256()
@@ -28,8 +27,6 @@ def file_sha256(path):
             digest.update(chunk)
             chunk = f.read(1024 * 1024)
     return digest.hexdigest()
-
-
 
 COLUMN_SYNONYMS = {
     "region": ["region", "region name", "regions", "area", "province", "location", "place",
@@ -138,8 +135,6 @@ def align_columns(df, rename, value_col, table_name, column_map=None):
     return result[list(rename)]
 
 
-
-
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august",
           "september", "october", "november", "december"]
 PERIOD_COL = re.compile(r"^\s*(\d{4})\s+(" + "|".join(m.title() for m in MONTHS) +
@@ -232,8 +227,13 @@ def reshape_wide_periods(df, split_quarters=False):
             piece["value"] = (q_value / 3 if split_quarters else q_value).astype("string")
             pieces.append(piece)
     out = pd.concat(pieces, ignore_index=True)
+     year_of_row = out["Period"].str[:4].astype(int)
+    n_before = len(out)
+    out = out[(year_of_row >= config.START_YEAR) & (year_of_row <= config.END_YEAR)]
+    dropped = n_before - len(out)
     out = out[id_cols + ["Period", "value"]]
     note = (f"reshaped {len(period_cols)} period columns into {len(out)} region-period rows"
+             + (f"; dropped {dropped} rows outside {config.START_YEAR}-{config.END_YEAR}" if dropped else "")
             + ("; quarterly values split evenly over 3 months" if len(quarterly) and split_quarters
                else "; quarterly values repeated for each month" if len(quarterly) else ""))
     return out, note
