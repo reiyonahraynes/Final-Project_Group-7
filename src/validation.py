@@ -38,3 +38,18 @@ def check_types(df, schema, parsers, min_valid_share=0.8, name="table"):
   
   return shares
 
+def missing_summary(df):
+  n = len(df)
+  out = pd.DataFrame({"missing": df.isna().sum()})
+  out["missing_pct"] = (out["missing"] / n * 100).round(2) if n else 0.0
+  return out
+
+def find_duplicate_key(df, keys):
+  return df[df.duplicated(subset=keys, keep=False)].sort_values(keys)
+
+def check_unique_key(df, keys, name="table"):
+  check_required_columns(df, keys, name)
+  n_duplicate = int(df.duplicated(subset=keys, keep=False).sum())
+  if n_duplicate:
+    raise DataQualityError(f"{name}: {n_duplicate} rows share a non-unique key {keys}")
+
