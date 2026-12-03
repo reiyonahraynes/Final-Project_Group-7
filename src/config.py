@@ -28,6 +28,9 @@ PRICE_RAW_SCHEMA = {
     "farmgate_price_php_kg": "numeric",
 }
 
+START_YEAR = 2020
+END_YEAR = 2026
+
 MIN_VALID_SHARE = 0.80
 
 VOLUME_RENAME = {"Region": "region", "Crop": "crop", "Period": "date", "Volume_MT": "volume_mt"}
@@ -66,14 +69,7 @@ REGION_VARIANTS = {
     "BARMM": ["bangsamoro autonomous region in muslim mindanao"],
 }
 CROP_VARIANTS = {
-    "Rice": ["palay", "rice (regular milled)"],
-    "Corn": ["maize", "corn grain"],
-    "Tomato": ["tomatoes"],
-    "Onion": ["onions", "red onion"],
-    "Cabbage": ["cabbages"],
     "Banana": ["bananas", "saging"],
-    "Garlic": ["garlic (native)"],
-
     "Atis": ["atis sugarapple"],
     "Banana Bungulan": ["banana bungulan green"],
     "Banana Cavendish": ["banana cavendish green"],
