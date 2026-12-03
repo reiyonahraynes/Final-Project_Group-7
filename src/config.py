@@ -12,7 +12,8 @@ VOLUME_FILE = "crop_volume.csv"
 PRICE_FILE = "crop_prices.csv"
 MANIFEST_FILE = "raw_manifest.json"
 
-NA_VALUES = ["", "NA", "N/A", "n/a", "NaN", "nan", "null", "NULL", "None", "-", "--"]
+NA_VALUES = ["", "..", "...", "NA", "N/A", "n/a", "NaN", "nan", "null", "NULL", "None", "-", "--"]
+
 
 VOLUME_RAW_SCHEMA = {
     "Region": "text",
@@ -36,16 +37,24 @@ PRICE_RENAME = {
     "month": "date",
     "farmgate_price_php_kg": "price_php_kg",
 }
-
-
 KEY_COLS = ["region", "crop", "date"]
 VOLUME_COL = "volume_mt"
 PRICE_COL = "price_php_kg"
 
+
 DATE_FORMATS = ["%Y-%m-%d", "%Y-%m", "%b %Y", "%B %Y", "%m/%Y"]
 
+
 REGION_VARIANTS = {
-    "NCR": ["national capital region", "metro manila"],
+    "NCR": ["national capital region", "national capital region ncr", "metro manila"],
+    "CAR": ["cordillera administrative region", "cordillera administrative region car", "cordillera"],
+    "MIMAROPA": ["mimaropa region", "region iv-b", "region iv-b mimaropa"],
+    "Bicol Region": ["region v", "region v bicol region", "region v - bicol region", "bicol"],
+    "Negros Island Region": ["negros island region nir", "nir"],
+    "Eastern Visayas": ["region viii", "region viii eastern visayas"],
+    "Zamboanga Peninsula": ["region ix", "region ix zamboanga peninsula"],
+    "SOCCSKSARGEN": ["region xii", "region xii soccsksargen"],
+    "Caraga": ["region xiii", "region xiii caraga"],
     "CALABARZON": ["region iv-a", "region iv-a (calabarzon)", "region 4a"],
     "Central Luzon": ["region iii", "region iii - central luzon"],
     "Western Visayas": ["region vi", "region vi - western visayas"],
@@ -55,7 +64,7 @@ REGION_VARIANTS = {
     "Cagayan Valley": ["region ii", "region ii - cagayan valley"],
     "Ilocos Region": ["region i", "region i - ilocos region", "ilocos"],
     "BARMM": ["bangsamoro autonomous region in muslim mindanao"],
-
+}
 CROP_VARIANTS = {
     "Rice": ["palay", "rice (regular milled)"],
     "Corn": ["maize", "corn grain"],
@@ -63,9 +72,34 @@ CROP_VARIANTS = {
     "Onion": ["onions", "red onion"],
     "Cabbage": ["cabbages"],
     "Banana": ["bananas", "saging"],
-    "Garlic": ["garlic"],
-}
+    "Garlic": ["garlic (native)"],
 
+    "Atis": ["atis sugarapple"],
+    "Banana Bungulan": ["banana bungulan green"],
+    "Banana Cavendish": ["banana cavendish green"],
+    "Banana Lakatan": ["banana lakatan green"],
+    "Banana Latundan": ["banana latundan green"],
+    "Banana Saba": ["banana saba green"],
+    "Banana Others": ["banana other variety"],
+    "Chico": ["chico sapota"],
+    "Guava, Guapple": ["guapple"],
+    "Guyabano": ["guayabano soursop"],
+    "Melon (Honey-dew)": ["honeydew melon"],
+    "Melon (Muskmelon)": ["muskmelon"],
+    "Mandarin": ["mandarin ladu", "mandarin szinkom"],  
+    "Mango Carabao": ["mango carabao green"],
+    "Mango Indian": ["mango indian green"],
+    "Mango Piko": ["mango piko green"],
+    "Mango Others": ["mango other variety"],
+    "Papaya, Hawaiian": ["papaya hawaiian"],
+    "Papaya, Native": ["papaya native"],
+    "Papaya, Solo": ["papaya solo"],
+    "Papaya": ["papaya sinta"],
+    "Pineapple": ["pineapple formosa", "pineapple hawaiian", "pineapple native"],  
+    "Santol": ["santol native"],
+    "Sineguelas": ["siniguelas jamaica plum"],
+    "Tamarind Fruit": ["tamarind"],
+}
 
 ANOMALY_Z_THRESHOLD = 2.5
 RANDOM_SEED = 42
