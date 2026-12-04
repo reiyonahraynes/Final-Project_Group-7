@@ -227,7 +227,7 @@ def reshape_wide_periods(df, split_quarters=False):
             piece["value"] = (q_value / 3 if split_quarters else q_value).astype("string")
             pieces.append(piece)
     out = pd.concat(pieces, ignore_index=True)
-     year_of_row = out["Period"].str[:4].astype(int)
+    year_of_row = out["Period"].str[:4].astype(int)
     n_before = len(out)
     out = out[(year_of_row >= config.START_YEAR) & (year_of_row <= config.END_YEAR)]
     dropped = n_before - len(out)
