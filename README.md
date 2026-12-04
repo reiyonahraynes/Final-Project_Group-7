@@ -78,7 +78,7 @@ All versions are pinned in `requirements.txt`.
 
 ## Data Access
 
-The datasets came from the Philippine Statistics Authority (PSA): `volume crops.csv` (crop production volume) and `Fruits Farmgate Prices by Commodity, by Region and Province, Monthly, 2010-2026.csv` (farmgate prices). The data is publicly available. Save them in `data/raw/` as `crop_volume.csv` and `crop_prices.csv`, or pass their paths when running the program. Only data from 2020 to 2026 is used.
+The datasets came from the Philippine Statistics Authority (PSA): `volume crops.csv` (crop production volume) and `Fruits Farmgate Prices by Commodity, by Region and Province, Monthly, 2010-2026.csv` (farmgate prices). The data is publicly available. Only data from 2020 to 2026 is used.
 
 ---
 
