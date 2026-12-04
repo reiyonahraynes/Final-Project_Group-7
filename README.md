@@ -34,8 +34,8 @@ This project combines regional crop volume data with farmgate price data and let
 
 ## Repository URL and Final Commit
 
-Repository URL: https://github.com/reiyonahraynes/Final-Project_Group-7
-Final Commit: 
+- Repository URL: https://github.com/reiyonahraynes/Final-Project_Group-7
+- Final Commit: ba226a3ae2f98c602d9b829dbe58dbc6eba9c6d9
 
 
 ---
