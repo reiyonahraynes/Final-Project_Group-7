@@ -6,7 +6,7 @@
 
 ### Problem
 
-When food prices rise, consumers usually can't tell why. It could be a poor harvest in their region, a nationwide supply shortage, or something else. Price data and harvest data are published separately, and harvest data is split by region and crop, so it is hard to connect the two.
+Consumers face price increases without knowing whether it came from regional harvest shortages, national supply trends, or other factors. Price information is not clearly linked to crop production, as harvest data is separated by region and crop.
 
 This project combines regional crop volume data with farmgate price data and lets users filter by crop and region. The resulting patterns help consumers understand price changes, plan their budgets, anticipate price hikes, and check whether the same crop is priced differently in other regions.
 
