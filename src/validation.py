@@ -62,21 +62,21 @@ def quality_report(df, columns, date_parser=None):
   raw_value = df[value]
   numeric = pd.to_numeric(raw_value, errors="coerce")
 
-report = {
-  "rows": int(len(df)),
-  "missing_region": int(df[region].isna().sum()),
-  "missing_crop": int(df[crop].isna().sum()),
-  "missing_date": int(df[date].isna().sum()),
-  "missing_value": int(raw_value.isna().sum()),
-  "value_not_directly_numeric": int((numeric.isna() & raw_value.notna()).sum()),
-  "value_negative": int((numeric < 0).sum()),
-  "distinct_region_labels": int(df[region].nunique()),
-  "distinct_crop_labels": int(df[crop].nunique()),
-  "exact_duplicate_rows": int(df.duplicated().sum()),
-  "duplicate_key_rows": int(df.duplicated(subset=[region, crop, date], keep=False).sum()),
-}
+  report = {
+    "rows": int(len(df)),
+    "missing_region": int(df[region].isna().sum()),
+    "missing_crop": int(df[crop].isna().sum()),
+    "missing_date": int(df[date].isna().sum()),
+    "missing_value": int(raw_value.isna().sum()),
+    "value_not_directly_numeric": int((numeric.isna() & raw_value.notna()).sum()),
+    "value_negative": int((numeric < 0).sum()),
+    "distinct_region_labels": int(df[region].nunique()),
+    "distinct_crop_labels": int(df[crop].nunique()),
+    "exact_duplicate_rows": int(df.duplicated().sum()),
+    "duplicate_key_rows": int(df.duplicated(subset=[region, crop, date], keep=False).sum()),
+  }
 
-if date_parser is not None:
-  not_null = df[date].dropna()
-  report["unparseable_dates"] = int(date_parser(not_null).isna().sum())
-return report
+  if date_parser is not None:
+    not_null = df[date].dropna()
+    report["unparseable_dates"] = int(date_parser(not_null).isna().sum())
+  return report
