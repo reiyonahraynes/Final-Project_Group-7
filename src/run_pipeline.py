@@ -13,7 +13,7 @@ matplotlib.use("Agg")  # no window, we only save the figures to files
 
 import pandas as pd
 
-from src import acquisition, analysis, cleaning, config, crop_groups, integration, visualization
+from src import acquisition, analysis, cleaning, config, crop_groups, integration, visualization, over_time
 
 logger = logging.getLogger("pipeline")
 
@@ -84,11 +84,15 @@ def run(data_dir=config.RAW_DIR, processed_dir=config.PROCESSED_DIR,
         frame.to_csv(reports_dir / f"analysis_{key}.csv")
 
     # 5. figures
+    crops = visualization.top_crops(ready)
+    time_series = over_time.quarterly_series(ready, crops)
+    time_series.to_csv(reports_dir / "analysis_over_time.csv", index=False)
     figs = {
-        "fig1_volume_vs_price": visualization.plot_volume_vs_price(ready),
-        "fig2_seasonal_price_index": visualization.plot_seasonal_price(results["Q3"]),
-        "fig3_regional_value": visualization.plot_regional_value(results["Q1_region"]),
+        "fig1_volume_vs_price": visualization.plot_volume_vs_price(ready, crops),
+        "fig2_seasonal_price_index": visualization.plot_seasonal_price(results["Q3"], crops),
+        "fig3_regional_value": visualization.plot_regional_value(results["Q1_region"], crops),
         "fig4_correlation_by_crop": visualization.plot_correlation_by_crop(results["Q2"]),
+        "fig5_over_time": over_time.plot_over_time(time_series, crops),
     }
     paths = []
     for name, fig in figs.items():
